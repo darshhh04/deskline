@@ -7,7 +7,10 @@ import {
   getIncidents,
   getIncidentById,
   updateIncident,
-  assignIncident
+  assignIncident,
+  addComment,
+  getIncidentActivity,
+  getSLAStatus,
 } from "../controllers/incidentController.js";
 
 const router = express.Router();
@@ -17,6 +20,12 @@ router.post("/", protect, authorize("requester"), createIncident);
 router.get("/", protect, getIncidents);
 
 router.get("/:id", protect, getIncidentById);
+
+router.post("/:id/comments", protect, addComment);
+
+router.get("/:id/activity", protect, getIncidentActivity);
+
+router.get("/sla/status", protect, getSLAStatus);
 
 router.patch(
   "/:id",

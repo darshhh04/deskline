@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
@@ -9,11 +8,30 @@ function Dashboard() {
   const [incidents, setIncidents] = useState([]);
   const [error, setError] = useState("");
 
+  const [commentText, setCommentText] = useState({});
+
+  const addTicketComment = async (id) => {
+    try {
+      await api.post(`/incidents/${id}/comments`, {
+        message: commentText[id],
+      });
+
+      setCommentText({
+        ...commentText,
+        [id]: "",
+      });
+
+      alert("Comment added successfully");
+    } catch (err) {
+      setError(err.response?.data?.message || "Comment failed");
+    }
+  };
+
   const [form, setForm] = useState({
     title: "",
     description: "",
     category: "Software",
-    priority: "Medium"
+    priority: "Medium",
   });
 
   const fetchIncidents = async () => {
@@ -40,7 +58,7 @@ function Dashboard() {
         title: "",
         description: "",
         category: "Software",
-        priority: "Medium"
+        priority: "Medium",
       });
 
       fetchIncidents();
@@ -58,16 +76,14 @@ function Dashboard() {
     }
   };
 
-  const openCount = incidents.filter(
-    (item) => item.status === "Open"
-  ).length;
+  const openCount = incidents.filter((item) => item.status === "Open").length;
 
   const progressCount = incidents.filter(
-    (item) => item.status === "In Progress"
+    (item) => item.status === "In Progress",
   ).length;
 
   const resolvedCount = incidents.filter(
-    (item) => item.status === "Resolved"
+    (item) => item.status === "Resolved",
   ).length;
 
   return (
@@ -109,26 +125,35 @@ function Dashboard() {
             <input
               placeholder="Incident title"
               value={form.title}
-              onChange={(e) => setForm({
-                ...form, title: e.target.value
-              })}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  title: e.target.value,
+                })
+              }
               required
             />
 
             <textarea
               placeholder="Describe your problem"
               value={form.description}
-              onChange={(e) => setForm({
-                ...form, description: e.target.value
-              })}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  description: e.target.value,
+                })
+              }
               required
             />
 
             <select
               value={form.category}
-              onChange={(e) => setForm({
-                ...form, category: e.target.value
-              })}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  category: e.target.value,
+                })
+              }
             >
               <option>Software</option>
               <option>Hardware</option>
@@ -139,9 +164,12 @@ function Dashboard() {
 
             <select
               value={form.priority}
-              onChange={(e) => setForm({
-                ...form, priority: e.target.value
-              })}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  priority: e.target.value,
+                })
+              }
             >
               <option>Low</option>
               <option>Medium</option>
@@ -160,7 +188,10 @@ function Dashboard() {
 
           {incidents.map((item) => (
             <article className="ticket-card" key={item._id}>
-              <h3>{item.ticketId} — {item.title}</h3>
+              <h3>
+                {item.ticketId} — {item.title}
+              </h3>
+
               <p>{item.description}</p>
               <p>Priority: {item.priority}</p>
               <p>Status: {item.status}</p>
@@ -169,12 +200,10 @@ function Dashboard() {
 
               {(user?.role === "admin" ||
                 (user?.role === "agent" &&
-                 item.assignedTo?._id === user._id)) && (
+                  item.assignedTo?._id === user._id)) && (
                 <select
                   value={item.status}
-                  onChange={(e) =>
-                    updateStatus(item._id, e.target.value)
-                  }
+                  onChange={(e) => updateStatus(item._id, e.target.value)}
                 >
                   <option>Open</option>
                   <option>In Progress</option>
@@ -182,6 +211,28 @@ function Dashboard() {
                   <option>Closed</option>
                 </select>
               )}
+              <div className="comments-section">
+                <h4>Comments</h4>
+
+                {item.comments?.map((comment, index) => (
+                  <p key={index}>{comment.message}</p>
+                ))}
+
+                <input
+                  placeholder="Write a comment..."
+                  value={commentText[item._id] || ""}
+                  onChange={(e) =>
+                    setCommentText({
+                      ...commentText,
+                      [item._id]: e.target.value,
+                    })
+                  }
+                />
+
+                <button onClick={() => addTicketComment(item._id)}>
+                  Add Comment
+                </button>
+              </div>
             </article>
           ))}
         </section>
