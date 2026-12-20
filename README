@@ -1,0 +1,51 @@
+
+# DESKLINE – IT Incident tracking and management Platform
+
+A MERN-based IT Incident Management Platform
+for managing support tickets and tracking incidents.
+
+## Features
+- JWT-based authentication
+- Role-based access (Admin, Agent, Requester)
+- Create and manage incidents
+- Assign incidents to agents
+- Update ticket status and priority
+- Ticket comments and activity history
+- 24-hour SLA tracking
+
+## Tech Stack
+- React.js
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT
+- Axios
+
+## Setup
+
+### Backend
+cd server
+npm install
+
+Create a .env file containing:
+
+PORT=5000
+MONGO_URI=your_mongodb_uri
+JWT_SECRET=your_secret
+
+npm run dev
+
+### Frontend
+cd client
+npm install
+npm run dev
+
+## Security
+Environment variables and secrets
+must not be committed to GitHub.
+
+## Development Assistance
+Document actual Code0 assistance,
+the changes reviewed, and the tests
+independently performed.
