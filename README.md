@@ -5,6 +5,8 @@
 
 DESKLINE (IncidentIQ) is a web-based IT Incident Management Platform built using the MERN stack. It helps organizations manage IT support requests, track incidents, assign tickets to support agents, and monitor issue resolution through a centralized dashboard.
 
+LIVE LINK - https://deskline-darshan.netlify.app/
+
 ## Features
 
 - User registration and login.
@@ -179,9 +181,8 @@ http://localhost:5173
 | Backend | Render |
 | Database | MongoDB Atlas |
 
-Frontend URL: ADD_NETLIFY_URL
+LIVE LINK : [CLICK HERE](https://deskline-darshan.netlify.app/)
 
-Backend URL: ADD_RENDER_URL
 
 ## Screenshots and Demo
 
